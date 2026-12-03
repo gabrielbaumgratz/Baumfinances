@@ -1,80 +1,64 @@
-# fintrack
+# Baumfinances
 
-Controle financeiro pessoal — PWA para iPhone e desktop.
+Aplicativo de controle financeiro pessoal, instalável no iPhone e no desktop (PWA). Feito em React 18, sem bibliotecas de UI nem de gráficos, e com os dados salvos no próprio aparelho.
+
+## Funcionalidades
+
+- Painel geral com o resumo do mês e gráfico em arco desenhado em SVG
+- Cadastro de gastos fixos, gastos variáveis, faturas de cartão e rendas
+- Meta de economia mensal
+- Gesto de deslizar para editar ou excluir um lançamento
+- Modal no estilo iOS e animação de abertura
+- Dados salvos no próprio aparelho, em `localStorage`
+
+## Tecnologias
+
+- React 18 e JSX
+- Estilos inline (CSS-in-JS), sem dependências de UI
+- SVG para o gráfico
+- `localStorage` para persistência
+- PWA (manifest e meta tags da Apple)
 
 ## Estrutura
 
 ```
-fintrack/
-├── public/
-│   ├── index.html        # meta tags PWA + iOS
-│   ├── manifest.json     # config PWA
-│   ├── icon-192.png      # ícone app (adicione o seu)
-│   └── icon-512.png      # ícone app (adicione o seu)
-├── src/
-│   ├── index.js          # entry point React
-│   ├── App.jsx           # componente principal
-│   ├── data/
-│   │   └── seed.js       # dados iniciais + helpers
-│   ├── hooks/
-│   │   └── useStore.js   # hook localStorage
-│   └── components/
-│       ├── SwipeRow.jsx  # swipe para editar/deletar
-│       ├── RainbowChart.jsx  # gráfico em arco-íris
-│       ├── Modal.jsx     # sheet modal iOS
-│       └── Splash.jsx    # animação de abertura
-└── package.json
+src/
+├── App.jsx              # componente principal
+├── index.js             # ponto de entrada
+├── data/seed.js         # dados iniciais e formatadores
+├── hooks/useStore.js    # estado com persistência em localStorage
+└── components/
+    ├── SwipeRow.jsx     # deslizar para editar ou excluir
+    ├── RainbowChart.jsx # gráfico em arco
+    ├── Modal.jsx        # modal estilo iOS
+    └── Splash.jsx       # animação de abertura
+public/
+├── index.html           # meta tags de PWA e iOS
+└── manifest.json
 ```
 
-## Tecnologias
-
-- **React 18** — UI
-- **JSX** — sintaxe dos componentes  
-- **CSS-in-JS** (inline styles) — estilização sem dependências
-- **localStorage** — persistência de dados local
-- **SVG** — gráfico arco-íris feito na mão
-- **PWA** (manifest + meta tags Apple) — instalar como app no iPhone
-
-## Setup
+## Como rodar
 
 ```bash
 npm install
-npm start        # dev
-npm run build    # build para produção
+npm start          # desenvolvimento
+npm run build      # build de produção
 ```
 
-## Deploy (GitHub Pages)
+## Instalar no iPhone
 
-1. Sobe o projeto no GitHub
-2. Instala o pacote:
+1. Abra o link no Safari
+2. Toque em compartilhar e em "Adicionar à Tela de Início"
+3. O app abre em tela cheia, sem a barra do navegador
+
+## Deploy no GitHub Pages
+
 ```bash
 npm install --save-dev gh-pages
 ```
-3. No `package.json`, adiciona:
-```json
-"homepage": "https://SEU_USUARIO.github.io/fintrack",
-"scripts": {
-  "predeploy": "npm run build",
-  "deploy": "gh-pages -d build"
-}
-```
-4. Roda:
-```bash
-npm run deploy
-```
-5. No GitHub: Settings → Pages → Source: `gh-pages`
 
-## Instalar como app no iPhone
-
-1. Acessa o link no Safari
-2. Toca no botão de compartilhar (quadrado com seta)
-3. "Adicionar à Tela de Início"
-4. Pronto — abre fullscreen sem barra do browser
+No `package.json`, adicione `"homepage": "https://SEU_USUARIO.github.io/Baumfinances"` e os scripts `"predeploy": "npm run build"` e `"deploy": "gh-pages -d build"`. Depois rode `npm run deploy` e, no GitHub, escolha a branch `gh-pages` em Settings → Pages.
 
 ## Ícones
 
-Adiciona dois arquivos em `/public`:
-- `icon-192.png` — 192x192px
-- `icon-512.png` — 512x512px
-
-Pode gerar no [favicon.io](https://favicon.io) ou usar qualquer imagem quadrada.
+Coloque `icon-192.png` (192x192) e `icon-512.png` (512x512) em `public/`.
